@@ -4,7 +4,7 @@ from fastapi.responses import RedirectResponse
 
 from routers import rickroll
 
-app = FastAPI(title="SharkPrivateAPI", description="SharkBot")
+app = FastAPI(title="SharkAI-API", description="SharkBot")
 
 app.add_middleware(
     CORSMiddleware,

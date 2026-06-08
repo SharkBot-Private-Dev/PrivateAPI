@@ -16,6 +16,8 @@ except FileNotFoundError:
     TARGET_ENCODING = None
     print("Warning: ai_models/rick_images.pkl が見つかりません。")
 
+MAX_FILE_SIZE = 5 * 1024 * 1024
+
 
 def _process_face_recognition(unknown_image):
     unknown_face_locations = face_recognition.face_locations(unknown_image)
@@ -42,6 +44,15 @@ async def verify_rickroll(file: UploadFile = File(...)):
         raise HTTPException(
             status_code=500, detail="Target encoding file is missing on server."
         )
+
+    if file.content_type != "image/png" and file.content_type != "image/jpeg":
+        raise HTTPException(status_code=400, detail="pngとjpgのみ使用できます。")
+
+    if not file.size:
+        raise HTTPException(status_code=400, detail="有効なサイズが必要です。")
+
+    if file.size > MAX_FILE_SIZE:
+        raise HTTPException(status_code=400, detail="5MB以下のファイルのみ指定できます。")
 
     try:
         contents = await file.read()
