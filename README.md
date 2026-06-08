@@ -1,0 +1,2 @@
+# PrivateAPI
+プライベート用API
